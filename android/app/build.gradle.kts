@@ -1,5 +1,6 @@
 import java.io.FileInputStream
 import java.util.Properties
+import org.gradle.api.tasks.Sync
 
 plugins {
     id("com.android.application")
@@ -32,6 +33,25 @@ gradle.taskGraph.whenReady {
     }
 }
 
+val webRoot = rootProject.projectDir.parentFile
+val generatedWebAssets = layout.buildDirectory.dir("generated/webassets")
+val syncWebAssets = tasks.register<Sync>("syncWebAssets") {
+    from(webRoot) {
+        include(
+            "index.html",
+            "remote.html",
+            "sw.js",
+            "manifest.webmanifest",
+            "icon.svg",
+            "icon-192.png",
+            "icon-512.png",
+            "hls.min.js",
+            "qrcode.js"
+        )
+    }
+    into(generatedWebAssets.map { it.dir("www") })
+}
+
 android {
     namespace = "com.tuner.app"
     compileSdk = 34
@@ -40,9 +60,11 @@ android {
         applicationId = "com.tuner.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 5
-        versionName = "2.2.1"
+        versionCode = 9
+        versionName = "2.3.0"
     }
+
+    sourceSets.getByName("main").assets.srcDir(generatedWebAssets)
 
     signingConfigs {
         create("release") {
@@ -75,5 +97,9 @@ android {
 }
 
 dependencies {
+    implementation("androidx.activity:activity-ktx:1.9.3")
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.webkit:webkit:1.10.0")
 }
+
+tasks.named("preBuild").configure { dependsOn(syncWebAssets) }

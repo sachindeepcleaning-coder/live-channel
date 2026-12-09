@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b0d12" />
+<meta name="theme-color" content="#07090e" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Tuner — free live TV in your browser. Thousands of IPTV channels from iptv-org, a TV guide, favorites and built-in stream fixing." />
 <meta property="og:title" content="Tuner — IPTV Player" />
@@ -24,10 +24,10 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#0b0d12; --surface:#12161d; --surface2:#1a2029; --card:#151a22; --line:#242c38;
-  --text:#f2f4f8; --muted:#8f9bb0; --accent:#ff2442; --accent-soft:#3a1220;
+  --bg:#07090e; --surface:#0e131c; --surface2:#171f2b; --card:#121824; --line:#223043;
+  --text:#f5f7fb; --muted:#93a2ba; --accent:#ff2e4d; --accent2:#ff7a3c; --accent-soft:#331522;
   --blue:#4f8cff; --blue-soft:#16294d; --good:#2ecc71; --star:#ffc933;
-  --row:64px; --radius:14px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --row:64px; --radius:16px; --radius-lg:22px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
   --g-ch:168px;
   --font-d:'Archivo',system-ui,sans-serif; --font-b:'IBM Plex Sans',system-ui,sans-serif;
 }
@@ -423,6 +423,134 @@ body.crt #remoteDlg input{background:#0b1108;border-color:#2e4527;color:#d8ffc2}
 .rm-connected p{margin:0;font-size:13px;color:#cfe9c2}
 .rm-connected .btn{align-self:flex-start}
 @media (max-width:520px){.rm-qr{width:150px;height:150px;flex-basis:150px}.rm-code{font-size:24px;letter-spacing:4px}}
+
+/* =====================================================================
+   v3 — design system: glass chrome, gradient accents, motion, sheets
+   ===================================================================== */
+body{background:radial-gradient(900px 520px at 12% -12%,rgba(38,64,120,.34),transparent 62%),radial-gradient(820px 520px at 92% -18%,rgba(90,26,44,.30),transparent 62%),var(--bg)}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#2a3547;border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#3a4a63}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 5px rgba(79,140,255,.22)}
+#homeView,#guideView{animation:viewIn .24s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* top bar + search */
+.topbar{background:rgba(11,15,22,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 34px -22px #000d}
+.brand .play-badge{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;box-shadow:0 6px 18px -4px rgba(255,46,77,.75)}
+.brand:active .play-badge{transform:scale(.92)}
+.search-box input{height:46px;border-radius:999px;background:#ffffff08;border:1px solid rgba(255,255,255,.09);transition:border-color .18s,box-shadow .18s,background .18s}
+.search-box:focus-within input{border-color:var(--blue);background:#0b101c;box-shadow:0 0 0 4px rgba(79,140,255,.22),0 12px 26px -14px #000c}
+.search-box:focus-within .ico{color:var(--blue)}
+.menu-btn,.icon-btn{transition:background .15s,transform .12s}
+.menu-btn:active,.icon-btn:active{transform:scale(.9)}
+
+/* category chips */
+.chips-row{background:rgba(7,9,14,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip{border-radius:999px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.09);transition:background .16s,border-color .16s,transform .12s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px rgba(255,46,77,.9)}
+.chip.on small{color:rgba(255,255,255,.85)}
+
+/* stats */
+.stat{background:linear-gradient(160deg,#1c263699,#0d121b);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 28px -20px #000d}
+.stat b{background:linear-gradient(180deg,#fff,#c7d2e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* cards + rails */
+.card{border-radius:18px;box-shadow:0 12px 26px -18px #000d;transition:transform .16s ease,border-color .16s,box-shadow .16s}
+.card:hover{transform:translateY(-3px);box-shadow:0 20px 36px -16px #000e}
+.card:active{transform:scale(.98)}
+.thumb{background:radial-gradient(130% 130% at 28% 18%,#223048,#070a10 72%)}
+.thumb img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}
+.card-fav{background:rgba(5,7,11,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
+.card-fav.on{text-shadow:0 0 12px rgba(255,201,51,.8)}
+.rail{scroll-snap-type:x proximity;scroll-padding-left:4px}
+.rail .card{scroll-snap-align:start}
+.grid{gap:16px}
+.rail-head h3{display:flex;align-items:center;gap:8px}
+
+/* player chrome */
+.video-wrap{border-radius:18px;box-shadow:0 26px 54px -22px #000e,0 0 0 1px rgba(255,255,255,.05)}
+.act{background:rgba(255,255,255,.07);backdrop-filter:blur(6px);transition:border-color .15s,transform .12s,background .15s}
+.act:active{transform:scale(.95)}
+.act.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 10px 22px -12px rgba(255,46,77,.95)}
+.now-logo{box-shadow:0 0 0 2px var(--line),0 10px 20px -10px #000c}
+.desc{background:linear-gradient(180deg,#ffffff08,transparent),var(--surface2);border:1px solid var(--line);border-radius:16px}
+.ch.active{background:linear-gradient(90deg,rgba(255,46,77,.20),rgba(255,46,77,.05) 55%,transparent)}
+.ch:hover{background:rgba(255,255,255,.045)}
+.ch-logo{border:1px solid var(--line)}
+.playing-dot{animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{50%{box-shadow:0 0 0 6px rgba(46,204,113,.08)}}
+
+/* buttons */
+.btn{background:linear-gradient(135deg,var(--accent),#ff4d6d);border-radius:12px;box-shadow:0 10px 24px -12px rgba(255,46,77,.95);transition:transform .12s,box-shadow .18s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.ghost:hover{border-color:var(--blue)}
+.mini-btn{border-radius:999px}
+
+/* sheets */
+dialog::backdrop{background:rgba(3,5,9,.68);backdrop-filter:blur(4px)}
+.sheet{border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.07);animation:sheetIn .26s cubic-bezier(.22,1,.36,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (max-width:899px){.sheet{border-radius:24px 24px 0 0}.sheet::before{content:'';display:block;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.28);margin:2px auto 12px}}
+@media (min-width:900px){.sheet{border-radius:24px}}
+#settings .field{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px}
+.field input[type=text],.field select{border-radius:12px;background:#0a0e15;transition:border-color .16s,box-shadow .16s}
+.field input[type=text]:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,140,255,.25);outline:none}
+.switch{border-radius:12px}
+.switch input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);position:relative;cursor:pointer;flex-shrink:0;margin:0;transition:background .18s,border-color .18s}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#aeb8c9;transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s}
+.switch input:checked{background:var(--accent);border-color:var(--accent)}
+.switch input:checked::after{transform:translateX(20px);background:#fff}
+.switch input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* bottom nav */
+@media (max-width:899px){
+  #bottomNav{background:rgba(10,14,21,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 -12px 30px -16px #000c}
+  #bottomNav button{position:relative;border-radius:14px;transition:color .15s,background .15s}
+  #bottomNav button:active{transform:scale(.94)}
+  #bottomNav button.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02))}
+  #bottomNav button.on::after{content:'';position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  #bottomNav button.on i{transform:translateY(-1px) scale(1.08)}
+  #bottomNav button i{transition:transform .15s}
+}
+
+/* toast, skeletons, guide progress */
+#toast{background:rgba(22,29,42,.94);backdrop-filter:blur(10px);box-shadow:0 18px 42px -14px #000ee6;border-color:rgba(255,255,255,.12)}
+.skel b,.skel span,.skel-card .sk-thumb,.skel-card .sk-line{background:linear-gradient(100deg,var(--surface2) 38%,#27344a 50%,var(--surface2) 62%);background-size:200% 100%;animation:shimmer 1.25s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.g-p{--p:0;transition:border-color .15s,background .2s}
+.g-p b,.g-p i{position:relative;z-index:1}
+.g-p.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*1%);background:rgba(255,46,77,.24);border-radius:8px 0 0 8px;z-index:0}
+.geo-banner{background:linear-gradient(90deg,#2c1b10,#40260f);border-radius:14px}
+.scan-bar{border-radius:14px}
+
+/* FAB, pull-to-refresh, quick actions */
+#topFab{position:fixed;right:16px;bottom:calc(86px + var(--safe-b));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(24,31,44,.94);backdrop-filter:blur(8px);color:#fff;font-size:20px;line-height:1;box-shadow:0 16px 34px -12px #000e;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .22s,transform .22s;z-index:45}
+#topFab.show{opacity:1;transform:none;pointer-events:auto}
+#topFab:active{transform:scale(.92)}
+@media (min-width:900px){#topFab{bottom:calc(22px + var(--safe-b))}}
+body.crt #topFab,body.crt #ptr{display:none}
+#ptr{position:fixed;left:50%;top:calc(112px + var(--safe-t));transform:translate(-50%,-34px);opacity:0;z-index:44;pointer-events:none;transition:opacity .18s}
+.ptr-pill{display:block;background:rgba(24,31,44,.95);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--text);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 16px 34px -14px #000e;white-space:nowrap}
+.qs-sheet{max-height:72vh;max-height:72dvh}
+.qs-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.qs-logo{width:54px;height:54px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:21px;overflow:hidden;flex-shrink:0}
+.qs-logo img{width:100%;height:100%;object-fit:contain}
+.qs-titles{flex:1;min-width:0}
+.qs-titles h2{margin:0;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-titles p{margin:3px 0 0;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qs-head .icon-btn{flex-shrink:0}
+.qs-list{display:flex;flex-direction:column;gap:8px}
+.qs-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:15px;font-weight:500;min-height:54px;transition:border-color .15s,transform .12s}
+.qs-btn:hover{border-color:var(--blue)}
+.qs-btn:active{transform:scale(.985)}
+.qs-btn span{flex:1}
+@media (hover:none){.play-ov{border-radius:0}}
 </style>
 </head>
 <body>
@@ -458,7 +586,7 @@ body.crt #remoteDlg input{background:#0b1108;border-color:#2e4527;color:#d8ffc2}
     <div class="nav-sep"></div>
     <div class="nav-head">Library</div>
     <button class="nav-item" data-nav="settings"><span class="ni-ico">⚙️</span>Sources &amp; proxy</button>
-    <a class="nav-item" data-apk-dl href="Tuner-v2.2.1.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
+    <a class="nav-item" data-apk-dl href="Tuner-v2.3.0-debug.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
     <button class="nav-item" id="drawerRemote"><span class="ni-ico">📲</span>Phone remote</button>
     <div class="drawer-foot" id="drawerFoot">Loading…</div>
   </aside>
@@ -491,7 +619,7 @@ body.crt #remoteDlg input{background:#0b1108;border-color:#2e4527;color:#d8ffc2}
       <div class="home-empty" id="homeEmpty" hidden></div>
       <button class="btn ghost" id="moreBtn">Show more</button>
       <div id="gridSentinel" aria-hidden="true"></div>
-      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.2.1.apk" download>📱 Get the Android app</a></div>
+      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.3.0-debug.apk" download>📱 Get the Android app</a></div>
     </div>
   </main>
 
@@ -637,6 +765,29 @@ body.crt #remoteDlg input{background:#0b1108;border-color:#2e4527;color:#d8ffc2}
   <button data-bnav="settings"><i>⚙️</i>Setup</button>
 </nav>
 
+<button id="topFab" type="button" aria-label="Back to top">↑</button>
+<div id="ptr" aria-hidden="true"><span class="ptr-pill" id="ptrText">↓ Pull to refresh</span></div>
+
+<dialog id="qsDialog" aria-labelledby="qsTitle">
+  <div class="sheet qs-sheet">
+    <div class="qs-head">
+      <div class="qs-logo" id="qsLogo" aria-hidden="true">📺</div>
+      <div class="qs-titles">
+        <h2 id="qsTitle">Channel</h2>
+        <p id="qsSub"></p>
+      </div>
+      <button class="icon-btn" id="qsClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="qs-list">
+      <button class="qs-btn" id="qsPlay" type="button">▶<span>Play channel</span></button>
+      <button class="qs-btn" id="qsFav" type="button">☆<span>Add to favorites</span></button>
+      <button class="qs-btn" id="qsShare" type="button">🔗<span>Share link</span></button>
+      <button class="qs-btn" id="qsCopy" type="button">⧉<span>Copy stream URL</span></button>
+    </div>
+    <p class="rm-hint" style="margin-top:10px">Tip: long-press any channel for these shortcuts.</p>
+  </div>
+</dialog>
+
 <dialog id="settings" aria-labelledby="setTitle">
   <div class="sheet">
     <h2 id="setTitle">Sources &amp; proxy <button class="icon-btn" id="closeSettings" aria-label="Close settings">✕</button></h2>
@@ -717,10 +868,17 @@ body.crt #remoteDlg input{background:#0b1108;border-color:#2e4527;color:#d8ffc2}
       </div>
       <input id="favFile" type="file" accept=".json,application/json" hidden />
     </div>
+    <div class="field">
+      <label>Troubleshooting</label>
+      <div class="row">
+        <button class="btn ghost" id="reloadApp" type="button">Reload app</button>
+      </div>
+      <small style="color:var(--muted);font-size:12px">Use this if the player or interface gets stuck.</small>
+    </div>
     <div class="field" data-apk-dl>
       <label>Android app</label>
       <div class="row">
-        <a class="btn" href="Tuner-v2.2.1.apk" download data-apk-label>⬇ Download APK</a>
+        <a class="btn" href="Tuner-v2.3.0-debug.apk" download data-apk-label>⬇ Download APK</a>
       </div>
       <small style="color:var(--muted);font-size:12px">Same Tuner, installed — no browser needed. Allow "install from unknown sources" if asked.</small>
     </div>
@@ -818,7 +976,7 @@ try{
   }
 }catch(e){}
 
-var APP_VERSION="2.2.1";
+var APP_VERSION="2.3.0";
 var DEFAULT_URL="https://iptv-org.github.io/iptv/countries/in.m3u";
 var FALLBACK_COUNTRIES=[["us","USA","🇺🇸"],["uk","UK","🇬🇧"],["ca","Canada","🇨🇦"],["au","Australia","🇦🇺"],["pk","Pakistan","🇵🇰"],["bd","Bangladesh","🇧🇩"],["ae","UAE","🇦🇪"],["sa","Saudi","🇸🇦"],["de","Germany","🇩🇪"],["fr","France","🇫🇷"],["it","Italy","🇮🇹"],["es","Spain","🇪🇸"],["br","Brazil","🇧🇷"],["mx","Mexico","🇲🇽"],["jp","Japan","🇯🇵"],["kr","Korea","🇰🇷"],["cn","China","🇨🇳"],["ru","Russia","🇷🇺"],["za","South Africa","🇿🇦"],["np","Nepal","🇳🇵"]];
 var FALLBACK_LANGS=[["hin","Hindi"],["eng","English"],["tam","Tamil"],["tel","Telugu"],["mal","Malayalam"],["kan","Kannada"],["ben","Bengali"],["mar","Marathi"],["pan","Punjabi"],["guj","Gujarati"],["ori","Odia"],["urd","Urdu"],["asm","Assamese"],["spa","Spanish"],["fra","French"],["deu","German"],["ita","Italian"],["por","Portuguese"],["rus","Russian"],["ara","Arabic"],["tur","Turkish"],["fas","Persian"],["jpn","Japanese"],["kor","Korean"],["zho","Chinese"],["ind","Indonesian"],["msa","Malay"],["tha","Thai"],["vie","Vietnamese"],["nld","Dutch"],["pol","Polish"],["ukr","Ukrainian"],["heb","Hebrew"]];
@@ -864,6 +1022,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function initialOf(name){var ch=String(name||'?').trim().charAt(0).toUpperCase();if(!/[A-Z0-9\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0900-\u097F\u4E00-\u9FFF]/.test(ch))return '?';return ch;}
 function rowH(){return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row'))||64;}
 function announce(msg){var a=$('announce');if(a)a.textContent=msg;}
+function nativePlaying(on){try{if(window.TunerNative&&TunerNative.setPlaying)TunerNative.setPlaying(!!on);}catch(e){}}
 
 window.tunerImgFail=function(img){
   var stage=img.getAttribute('data-fb');
@@ -2257,15 +2416,26 @@ function disconnectRemote(){
 function connectRemote(){
   disconnectRemote();
   var url=remoteServerUrl();
+  var inApp=/appassets\.androidplatform\.net$/i.test(location.hostname);
   if(!url){
-    rmStatus('Enter your computer’s remote URL below — run node server.js first','err');
-    rmQrPlaceholder('No pairing server set. Run node server.js on the computer, then enter ws://COMPUTER-IP:8080/remote-ws below.');
+    if(inApp){
+      rmStatus('In the Android app, phone remote needs a wss:// server — or open Tuner in a browser over http://','err');
+      rmQrPlaceholder('Phone remote pairs over ws:// on a local http page. This secure app page blocks ws://; enter a wss:// server URL, or use the browser version over http://COMPUTER-IP:8000.');
+    }else{
+      rmStatus('Enter your computer’s remote URL below — run node server.js first','err');
+      rmQrPlaceholder('No pairing server set. Run node server.js on the computer, then enter ws://COMPUTER-IP:8080/remote-ws below.');
+    }
     var inp=$('remoteUrl');if(inp)try{inp.focus();}catch(e){}
     return;
   }
   if(location.protocol==='https:'&&/^ws:\/\//i.test(url)){
-    rmStatus('HTTPS pages block ws:// — open Tuner over http (e.g. http://COMPUTER-IP:8000) or use a wss:// server','err');
-    rmQrPlaceholder('ws:// connections are blocked on HTTPS pages. Open Tuner over http, or set up a wss:// server.');
+    if(inApp){
+      rmStatus('The Android app runs on a secure origin that blocks ws:// — enter a wss:// server URL, or open Tuner in a browser over http://','err');
+      rmQrPlaceholder('ws:// is blocked here. Use a wss:// pairing server, or open Tuner over http://COMPUTER-IP:8000 in a browser.');
+    }else{
+      rmStatus('HTTPS pages block ws:// — open Tuner over http (e.g. http://COMPUTER-IP:8000) or use a wss:// server','err');
+      rmQrPlaceholder('ws:// connections are blocked on HTTPS pages. Open Tuner over http, or set up a wss:// server.');
+    }
     return;
   }
   var sameHost=false;
@@ -2416,12 +2586,12 @@ video.addEventListener('error',function(){
   onFatal(ch,'Video error (offline, CORS, mixed content or codec).',!!usedPrefix,usedPrefix?buildProxiedUrl(ch.url,usedPrefix):ch.url,currentAttempt);
 });
 video.addEventListener('play',function(){
-  wlWanted=true;wlAcquire();
+  wlWanted=true;wlAcquire();nativePlaying(true);
   if('mediaSession' in navigator){try{navigator.mediaSession.playbackState='playing';}catch(e){}}
   pushRemoteState();
 });
 video.addEventListener('pause',function(){
-  wlWanted=false;wlRelease();
+  wlWanted=false;wlRelease();nativePlaying(false);
   if('mediaSession' in navigator){try{navigator.mediaSession.playbackState='paused';}catch(e){}}
   pushRemoteState();
 });
@@ -2851,7 +3021,8 @@ function renderGuide(){
       var s2=Math.max(p.start,start),e2=Math.min(p.stop,end);
       var left=((s2-start)/60000)*ppm,w2=Math.max(26,((e2-s2)/60000)*ppm);
       var on=p.start<=now&&now<p.stop;
-      track+='<button class="g-p'+(on?' on':'')+'" style="left:'+left+'px;width:'+w2+'px" data-r="'+r+'" data-p="'+pI+'" data-s="'+p.start+'" data-e="'+p.stop+'" title="'+esc(p.title)+'">'
+      var pv=on&&p.stop>p.start?Math.max(0,Math.min(100,Math.round(((now-p.start)/(p.stop-p.start))*100))):0;
+      track+='<button class="g-p'+(on?' on':'')+'" style="left:'+left+'px;width:'+w2+'px;--p:'+pv+'" data-r="'+r+'" data-p="'+pI+'" data-s="'+p.start+'" data-e="'+p.stop+'" title="'+esc(p.title)+'">'
         +'<b>'+esc(p.title)+'</b><i>'+fmtT(p.start)+' – '+fmtT(p.stop)+'</i></button>';
     }
     html+='<div class="g-row"><button class="g-ch" data-chan="'+r+'" title="Play '+esc(ch.name)+'">'+logo+'<b>'+esc(ch.name)+'</b></button><div class="g-track" style="width:'+width+'px">'+track+'</div></div>';
@@ -2873,6 +3044,7 @@ function guideTick(){
   for(var i=0;i<ps.length;i++){
     var s=+ps[i].dataset.s,e=+ps[i].dataset.e;
     ps[i].classList.toggle('on',s<=now&&now<e);
+    try{ps[i].style.setProperty('--p',e>s?Math.max(0,Math.min(100,Math.round(((now-s)/(e-s))*100))):0);}catch(x){}
   }
 }
 guideGrid.addEventListener('click',function(e){
@@ -3055,7 +3227,7 @@ function loadUrl(url,opts){
 }
 function stopPlayback(){
   clearTimeout(autoProxyTimer);
-  stopWatchdog();destroyHls();revokeNative();
+  stopWatchdog();destroyHls();revokeNative();nativePlaying(false);
   teardownTs=nowMs();
   try{video.pause();video.removeAttribute('src');video.load();}catch(e){}
   setOv('bufferOv',false);setOv('idleOv',true);hideError();
@@ -3394,7 +3566,16 @@ $('scanBtn').addEventListener('click',function(){
 });
 $('favExport').onclick=function(){
   var items=Array.from(favSet).map(function(u){var c=chanByUrl[u];return {url:u,name:c?c.name:u,group:c?c.group:''};});
-  var blob=new Blob([JSON.stringify({app:'tuner',version:APP_VERSION,exported:new Date().toISOString(),items:items},null,2)],{type:'application/json'});
+  var payload=JSON.stringify({app:'tuner',version:APP_VERSION,exported:new Date().toISOString(),items:items},null,2);
+  try{
+    var b64=btoa(unescape(encodeURIComponent(payload)));
+    if(b64&&window.TunerNative&&TunerNative.saveFile){
+      TunerNative.saveFile('tuner-favorites.json','application/json',b64);
+      toast(items.length+' favorites exported');
+      return;
+    }
+  }catch(e){}
+  var blob=new Blob([payload],{type:'application/json'});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download='tuner-favorites.json';
@@ -3403,6 +3584,7 @@ $('favExport').onclick=function(){
   toast(items.length+' favorites exported');
 };
 $('favImport').onclick=function(){$('favFile').click();};
+$('reloadApp').onclick=function(){try{location.reload();}catch(e){}};
 $('favFile').addEventListener('change',function(){
   var f=this.files&&this.files[0];
   if(!f)return;
@@ -3548,12 +3730,17 @@ function anyDialogOpen(){try{return !!document.querySelector('dialog[open]');}ca
 document.addEventListener('keydown',function(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Escape'){
-    if(anyDialogOpen())return;
-    var cg=$('crtGuide');if(cg&&!cg.hidden){cg.hidden=true;return;}
-    var ci=$('crtInfo');if(ci&&!ci.hidden){ci.hidden=true;return;}
-    if(drawer.classList.contains('open')){closeDrawer(true);return;}
-    if(view==='watch'||view==='guide'){showView('home');return;}
-    if(document.activeElement===searchEl)searchEl.blur();
+    if(anyDialogOpen()){
+      var dlg=document.querySelector('dialog[open]');
+      try{if(dlg)dlg.close();}catch(x){}
+      window.__tunerEscHandled=true;
+      return;
+    }
+    var cg=$('crtGuide');if(cg&&!cg.hidden){cg.hidden=true;window.__tunerEscHandled=true;return;}
+    var ci=$('crtInfo');if(ci&&!ci.hidden){ci.hidden=true;window.__tunerEscHandled=true;return;}
+    if(drawer.classList.contains('open')){closeDrawer(true);window.__tunerEscHandled=true;return;}
+    if(view==='watch'||view==='guide'){showView('home');window.__tunerEscHandled=true;return;}
+    if(document.activeElement===searchEl){searchEl.blur();window.__tunerEscHandled=true;}
     return;
   }
   if(anyDialogOpen())return;
@@ -3673,7 +3860,7 @@ try{
 video.addEventListener('volumechange',function(){try{sset('tuner_vol',String(video.volume));sset('tuner_mute',video.muted?'1':'0');}catch(e){}syncCrtControls();pushRemoteState();});
 try{console.log('[tuner] v'+APP_VERSION);}catch(e){}
 if(!sget('tuner_seen')){try{openWelcome();}catch(e){}}
-if(('serviceWorker' in navigator)&&/^https?:$/.test(location.protocol)){
+if(('serviceWorker' in navigator)&&/^https?:$/.test(location.protocol)&&!/appassets\.androidplatform\.net$/i.test(location.hostname)){
   try{
     navigator.serviceWorker.register('sw.js').then(function(reg){
       reg.addEventListener('updatefound',function(){
@@ -3689,6 +3876,120 @@ if(('serviceWorker' in navigator)&&/^https?:$/.test(location.protocol)){
   }catch(e){}
 }
 loadUrl(urlInput.value.trim(),{useCache:true});
+
+/* ---------- v3: haptics, long-press quick actions, back-to-top, pull-to-refresh ---------- */
+try{
+  var inNativeApp=/appassets\.androidplatform\.net$/i.test(location.hostname);
+  function buzz(ms){try{if(inNativeApp&&navigator.vibrate)navigator.vibrate(ms||8);}catch(e){}}
+  document.addEventListener('click',function(e){
+    try{if(e.target.closest&&e.target.closest('.card,.ch,.nav-item,[data-bnav],.chip,.act,.btn,.mini-btn,.qs-btn'))buzz(6);}catch(x){}
+  },true);
+
+  var qsDlg=$('qsDialog'),qsUrl='',qsTimer=null,qsFiredAt=0,qsX=null,qsY=null;
+  function qsClose(){try{qsDlg.close();}catch(e){try{qsDlg.removeAttribute('open');}catch(_){}}}
+  function qsFavLabel(){
+    var fav=qsUrl&&favSet.has(qsUrl);
+    $('qsFav').innerHTML=(fav?'★':'☆')+'<span>'+(fav?'Remove from favorites':'Add to favorites')+'</span>';
+  }
+  function qsOpen(url){
+    var ch=chanByUrl[url];if(!ch)return;
+    qsUrl=url;
+    $('qsTitle').textContent=ch.name;
+    $('qsSub').textContent=ch.group||'';
+    var lg=$('qsLogo');lg.innerHTML='';
+    if(ch.logo){
+      var im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';
+      im.onerror=function(){lg.textContent=initialOf(ch.name);};
+      im.src=ch.logo;lg.appendChild(im);
+    }else lg.textContent=initialOf(ch.name);
+    qsFavLabel();
+    try{if(qsDlg.showModal)qsDlg.showModal();else qsDlg.setAttribute('open','');}catch(e){try{qsDlg.setAttribute('open','');}catch(_){}}
+    buzz(18);
+  }
+  function qsPlay(url){
+    qsClose();
+    var idx=-1;for(var i=0;i<filtered.length;i++)if(filtered[i].url===url){idx=i;break;}
+    if(idx>=0)playIndex(idx,true);
+    else{var ch=chanByUrl[url];if(ch){showView('watch');playChannel(ch);}}
+  }
+  if(qsDlg){
+    $('qsClose').onclick=qsClose;
+    $('qsPlay').onclick=function(){if(qsUrl)qsPlay(qsUrl);};
+    $('qsFav').onclick=function(){if(!qsUrl)return;toggleFav(qsUrl);qsFavLabel();};
+    $('qsShare').onclick=function(){
+      if(!qsUrl)return;
+      var ch=chanByUrl[qsUrl],link='';
+      try{link=location.origin+location.pathname+'#ch='+b64u(qsUrl);}catch(e){}
+      qsClose();
+      if(link&&navigator.share){
+        navigator.share({title:ch?ch.name:'Tuner',text:(ch?ch.name:'Channel')+' — live on Tuner',url:link}).catch(function(e){if(e&&e.name!=='AbortError')copyText(link,'Share link copied');});
+      }else if(link)copyText(link,'Share link copied — opens Tuner on this channel');
+    };
+    $('qsCopy').onclick=function(){if(!qsUrl)return;qsClose();copyText(qsUrl,'Stream URL copied');};
+    qsDlg.addEventListener('click',function(e){if(e.target===qsDlg)qsClose();});
+  }
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest('.card,.ch');if(!t)return;
+    if(e.target.closest('button'))return;
+    clearTimeout(qsTimer);
+    var url=(t.dataset&&t.dataset.url)||'';
+    if(!url&&t.dataset&&t.dataset.idx!=null){var c=filtered[+t.dataset.idx];if(c)url=c.url;}
+    if(!url)return;
+    var sx=e.clientX,sy=e.clientY;
+    qsTimer=setTimeout(function(){qsFiredAt=Date.now();qsOpen(url);},480);
+    qsX=sx;qsY=sy;
+  },true);
+  ['pointerup','pointercancel'].forEach(function(ev){
+    document.addEventListener(ev,function(){clearTimeout(qsTimer);},{passive:true,capture:true});
+  });
+  document.addEventListener('pointermove',function(e){
+    if(qsTimer&&qsX!=null&&Math.hypot(e.clientX-qsX,e.clientY-qsY)>12)clearTimeout(qsTimer);
+  },{passive:true,capture:true});
+  document.addEventListener('contextmenu',function(e){
+    if(e.target.closest&&e.target.closest('.card,.ch'))e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    if(qsFiredAt&&Date.now()-qsFiredAt<700){qsFiredAt=0;e.stopPropagation();e.preventDefault();}
+  },true);
+
+  var fab=$('topFab');
+  function fabSync(){
+    var el=view==='guide'?guideView:homeView;
+    var show=!!(el&&!el.hidden&&el.scrollTop>700);
+    if(fab)fab.classList.toggle('show',show);
+  }
+  [homeView,guideView].forEach(function(el){if(el)el.addEventListener('scroll',fabSync,{passive:true});});
+  if(fab)fab.onclick=function(){
+    var el=view==='guide'?guideView:homeView;
+    if(el)el.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});
+    buzz(8);
+  };
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('[data-nav],[data-bnav]'))setTimeout(fabSync,80);
+  },true);
+
+  var ptr=$('ptr'),ptrText=$('ptrText'),ptrY0=null,ptrDy=0;
+  if(ptr&&homeView){
+    homeView.addEventListener('touchstart',function(e){
+      if(view!=='home'||anyDialogOpen()){ptrY0=null;return;}
+      ptrY0=(homeView.scrollTop<=0&&e.touches.length===1)?e.touches[0].clientY:null;ptrDy=0;
+    },{passive:true});
+    homeView.addEventListener('touchmove',function(e){
+      if(ptrY0==null)return;
+      ptrDy=Math.max(0,e.touches[0].clientY-ptrY0);
+      var t=Math.min(ptrDy,110);
+      ptr.style.opacity=t>8?'1':'0';
+      ptr.style.transform='translate(-50%,'+(t-40)+'px)';
+      if(ptrText)ptrText.textContent=t>=80?'Release to refresh':'↓ Pull to refresh';
+    },{passive:true});
+    homeView.addEventListener('touchend',function(){
+      if(ptrY0==null)return;
+      var go=ptrDy>=80;ptrY0=null;ptrDy=0;
+      ptr.style.opacity='0';ptr.style.transform='translate(-50%,-34px)';
+      if(go&&view==='home'&&!anyDialogOpen()){buzz(14);location.reload();}
+    },{passive:true});
+  }
+}catch(e){}
 })();
 </script>
 </body>

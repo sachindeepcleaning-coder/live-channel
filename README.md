@@ -145,8 +145,8 @@ Notes:
 
 ## Android APK
 
-The site links to `Tuner-v2.2.1.apk` (built from `android/`, release-signed with
-v1+v2 schemes, minSdk 21). If installation fails:
+The site links to `Tuner-v2.3.0-debug.apk` (built from `android/`, debug-signed,
+minSdk 21). If installation fails:
 
 1. Allow **Install unknown apps** for the browser/file manager you downloaded with.
 2. Delete a previously installed Tuner if the package conflicts
@@ -158,3 +158,7 @@ v1+v2 schemes, minSdk 21). If installation fails:
    `android/keystore/tuner-release.jks` from your backup, future updates need the same key
    or users cannot update in place. Without them the release build fails fast with an
    explanatory error; `./gradlew assembleDebug` builds a debuggable APK for testing.
+
+The APK's web assets are copied from the repo root at build time by the
+`syncWebAssets` Gradle task, so edit `index.html`/`remote.html`/`hls.min.js` in the root —
+there is no separate copy under `android/` to keep in sync.
