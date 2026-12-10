@@ -60,8 +60,8 @@ android {
         applicationId = "com.tuner.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 9
-        versionName = "2.3.0"
+        versionCode = 10
+        versionName = "2.3.1"
     }
 
     sourceSets.getByName("main").assets.srcDir(generatedWebAssets)

@@ -253,10 +253,10 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(2px)}
 @media (max-width:899px){
   .onair{display:none}
   .brand{font-size:17px}
-  #watchView{flex-direction:column;overflow-y:auto;padding-bottom:calc(72px + var(--safe-b))}
+  #watchView{flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(72px + var(--safe-b))}
   .player-pane{overflow:visible;padding:10px 10px 20px}
-  .list-pane{width:100%;border-left:0;border-top:1px solid var(--line);min-height:50vh}
-  #listWrap{min-height:40vh}
+  .list-pane{width:100%;border-left:0;border-top:1px solid var(--line);display:block;min-height:0}
+  #listWrap{overflow:visible;height:auto;min-height:0}
   .back-btn{display:inline-flex}
   .stats{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -550,6 +550,15 @@ body.crt #topFab,body.crt #ptr{display:none}
 .qs-btn:hover{border-color:var(--blue)}
 .qs-btn:active{transform:scale(.985)}
 .qs-btn span{flex:1}
+body{touch-action:manipulation}
+.chips,.rail{overscroll-behavior-x:contain}
+#homeView,#guideView{overscroll-behavior:contain}
+#watchView{overscroll-behavior:contain}
+@media (max-width:899px){
+  #guideView{overflow:hidden;display:flex;flex-direction:column}
+  #guideView .home-inner{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+  #guideView .guide-scroll{flex:1;min-height:0;max-height:none}
+}
 @media (hover:none){.play-ov{border-radius:0}}
 </style>
 </head>
@@ -586,7 +595,7 @@ body.crt #topFab,body.crt #ptr{display:none}
     <div class="nav-sep"></div>
     <div class="nav-head">Library</div>
     <button class="nav-item" data-nav="settings"><span class="ni-ico">⚙️</span>Sources &amp; proxy</button>
-    <a class="nav-item" data-apk-dl href="Tuner-v2.3.0-debug.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
+    <a class="nav-item" data-apk-dl href="Tuner-v2.3.1-debug.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
     <button class="nav-item" id="drawerRemote"><span class="ni-ico">📲</span>Phone remote</button>
     <div class="drawer-foot" id="drawerFoot">Loading…</div>
   </aside>
@@ -619,7 +628,7 @@ body.crt #topFab,body.crt #ptr{display:none}
       <div class="home-empty" id="homeEmpty" hidden></div>
       <button class="btn ghost" id="moreBtn">Show more</button>
       <div id="gridSentinel" aria-hidden="true"></div>
-      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.3.0-debug.apk" download>📱 Get the Android app</a></div>
+      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.3.1-debug.apk" download>📱 Get the Android app</a></div>
     </div>
   </main>
 
@@ -878,7 +887,7 @@ body.crt #topFab,body.crt #ptr{display:none}
     <div class="field" data-apk-dl>
       <label>Android app</label>
       <div class="row">
-        <a class="btn" href="Tuner-v2.3.0-debug.apk" download data-apk-label>⬇ Download APK</a>
+        <a class="btn" href="Tuner-v2.3.1-debug.apk" download data-apk-label>⬇ Download APK</a>
       </div>
       <small style="color:var(--muted);font-size:12px">Same Tuner, installed — no browser needed. Allow "install from unknown sources" if asked.</small>
     </div>
@@ -976,7 +985,7 @@ try{
   }
 }catch(e){}
 
-var APP_VERSION="2.3.0";
+var APP_VERSION="2.3.1";
 var DEFAULT_URL="https://iptv-org.github.io/iptv/countries/in.m3u";
 var FALLBACK_COUNTRIES=[["us","USA","🇺🇸"],["uk","UK","🇬🇧"],["ca","Canada","🇨🇦"],["au","Australia","🇦🇺"],["pk","Pakistan","🇵🇰"],["bd","Bangladesh","🇧🇩"],["ae","UAE","🇦🇪"],["sa","Saudi","🇸🇦"],["de","Germany","🇩🇪"],["fr","France","🇫🇷"],["it","Italy","🇮🇹"],["es","Spain","🇪🇸"],["br","Brazil","🇧🇷"],["mx","Mexico","🇲🇽"],["jp","Japan","🇯🇵"],["kr","Korea","🇰🇷"],["cn","China","🇨🇳"],["ru","Russia","🇷🇺"],["za","South Africa","🇿🇦"],["np","Nepal","🇳🇵"]];
 var FALLBACK_LANGS=[["hin","Hindi"],["eng","English"],["tam","Tamil"],["tel","Telugu"],["mal","Malayalam"],["kan","Kannada"],["ben","Bengali"],["mar","Marathi"],["pan","Punjabi"],["guj","Gujarati"],["ori","Odia"],["urd","Urdu"],["asm","Assamese"],["spa","Spanish"],["fra","French"],["deu","German"],["ita","Italian"],["por","Portuguese"],["rus","Russian"],["ara","Arabic"],["tur","Turkish"],["fas","Persian"],["jpn","Japanese"],["kor","Korean"],["zho","Chinese"],["ind","Indonesian"],["msa","Malay"],["tha","Thai"],["vie","Vietnamese"],["nld","Dutch"],["pol","Polish"],["ukr","Ukrainian"],["heb","Hebrew"]];
@@ -1592,14 +1601,23 @@ function bindCards(root){
     if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();card.click();}
   });
 }
+function listIsMobileFlow(){return !!(window.matchMedia&&matchMedia('(max-width:899px)').matches);}
+function listViewport(){
+  var H=rowH();
+  if(listIsMobileFlow()){
+    var wr=watchView.getBoundingClientRect(),lr=listWrap.getBoundingClientRect();
+    return {H:H,st:wr.top-lr.top,h:wr.height||innerHeight||600,mobile:true};
+  }
+  return {H:H,st:listWrap.scrollTop,h:listWrap.clientHeight||500,mobile:false};
+}
 function renderList(){
   if(view!=='watch')return;
   if(raf)return;
   raf=requestAnimationFrame(function(){
     raf=null;
-    var H=rowH(),st=listWrap.scrollTop,h=listWrap.clientHeight||500;
+    var vp=listViewport(),H=vp.H,st=vp.st,h=vp.h;
     var s=Math.max(0,Math.floor(st/H)-5),e=Math.min(filtered.length,Math.ceil((st+h)/H)+5);
-    var sig=s+'|'+e+'|'+filtered.length+'|'+failedSet.size+'|'+favSet.size+'|'+currentUrl+'|'+epgCount+'|'+listGen;
+    var sig=s+'|'+e+'|'+filtered.length+'|'+failedSet.size+'|'+favSet.size+'|'+currentUrl+'|'+epgCount+'|'+listGen+'|'+(vp.mobile?'M':'D');
     if(sig===lastWin)return;
     lastWin=sig;
     listSpacer.style.height=(filtered.length*H)+'px';
@@ -1628,14 +1646,23 @@ function focusRow(i){
   if(!filtered.length)return;
   i=Math.max(0,Math.min(filtered.length-1,i));
   var H=rowH(),top=i*H;
-  if(top<listWrap.scrollTop)listWrap.scrollTop=top;
+  if(listIsMobileFlow()){
+    var wr=watchView.getBoundingClientRect(),lr=listWrap.getBoundingClientRect();
+    var rel=(lr.top-wr.top)+watchView.scrollTop+top,cur=watchView.scrollTop;
+    if(rel<cur)watchView.scrollTop=rel;
+    else if(rel+H>cur+wr.height)watchView.scrollTop=rel+H-wr.height;
+  }else if(top<listWrap.scrollTop)listWrap.scrollTop=top;
   else if(top+H>listWrap.scrollTop+listWrap.clientHeight)listWrap.scrollTop=top+H-listWrap.clientHeight;
   pendingFocusIdx=i;lastWin='';
   renderList();
 }
 function scrollToIdx(i){
   var H=rowH();
-  if(i*H<listWrap.scrollTop||(i+1)*H>listWrap.scrollTop+listWrap.clientHeight)
+  if(listIsMobileFlow()){
+    var wr=watchView.getBoundingClientRect(),lr=listWrap.getBoundingClientRect();
+    var rel=(lr.top-wr.top)+watchView.scrollTop+i*H;
+    watchView.scrollTop=Math.max(0,rel-wr.height/2+H/2);
+  }else if(i*H<listWrap.scrollTop||(i+1)*H>listWrap.scrollTop+listWrap.clientHeight)
     listWrap.scrollTop=Math.max(0,i*H-listWrap.clientHeight/2+H/2);
   lastWin='';renderList();
 }
@@ -1657,11 +1684,13 @@ listWrap.addEventListener('keydown',function(e){
   if(e.target!==listWrap)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     e.preventDefault();
-    var i=Math.max(0,Math.floor(listWrap.scrollTop/rowH()));
+    var fl=listViewport();
+    var i=Math.max(0,Math.floor(fl.st/fl.H));
     focusRow(i);
   }
 });
 listWrap.addEventListener('scroll',renderList,{passive:true});
+watchView.addEventListener('scroll',renderList,{passive:true});
 window.addEventListener('resize',function(){lastWin='';renderList();});
 chipsEl.addEventListener('click',function(e){
   var b=e.target.closest('.chip');if(!b)return;
