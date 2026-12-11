@@ -145,7 +145,7 @@ Notes:
 
 ## Android APK
 
-The site links to `Tuner-v2.3.1-debug.apk` (built from `android/`, debug-signed,
+The site links to `Tuner-v2.3.2-debug.apk` (built from `android/`, debug-signed,
 minSdk 21). If installation fails:
 
 1. Allow **Install unknown apps** for the browser/file manager you downloaded with.

@@ -91,6 +91,7 @@ class MainActivity : ComponentActivity() {
         root = FrameLayout(this)
         web = WebView(this)
         web.setBackgroundColor(Color.BLACK)
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         web.overScrollMode = View.OVER_SCROLL_NEVER
         root.addView(
             web,

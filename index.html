@@ -595,7 +595,7 @@ body{touch-action:manipulation}
     <div class="nav-sep"></div>
     <div class="nav-head">Library</div>
     <button class="nav-item" data-nav="settings"><span class="ni-ico">⚙️</span>Sources &amp; proxy</button>
-    <a class="nav-item" data-apk-dl href="Tuner-v2.3.1-debug.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
+    <a class="nav-item" data-apk-dl href="Tuner-v2.3.2-debug.apk" download><span class="ni-ico">📱</span>Android app (APK)</a>
     <button class="nav-item" id="drawerRemote"><span class="ni-ico">📲</span>Phone remote</button>
     <div class="drawer-foot" id="drawerFoot">Loading…</div>
   </aside>
@@ -628,7 +628,7 @@ body{touch-action:manipulation}
       <div class="home-empty" id="homeEmpty" hidden></div>
       <button class="btn ghost" id="moreBtn">Show more</button>
       <div id="gridSentinel" aria-hidden="true"></div>
-      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.3.1-debug.apk" download>📱 Get the Android app</a></div>
+      <div class="home-foot" data-apk-dl><a class="mini-btn" href="Tuner-v2.3.2-debug.apk" download>📱 Get the Android app</a></div>
     </div>
   </main>
 
@@ -637,7 +637,7 @@ body{touch-action:manipulation}
       <button class="btn ghost back-btn" id="backBtn">← Browse</button>
       <div class="tv-unit" id="tvUnit">
       <div class="video-wrap" id="videoWrap">
-        <video id="video" controls playsinline></video>
+        <video id="video" controls playsinline preload="auto"></video>
         <div class="crt-fx" aria-hidden="true"></div>
         <div class="crt-zap" id="crtZap" aria-hidden="true"></div>
         <div class="hud"><span class="pill live" id="livePill" hidden><i></i>LIVE</span><span class="pill" id="proxyPill" hidden>proxy</span></div>
@@ -887,7 +887,7 @@ body{touch-action:manipulation}
     <div class="field" data-apk-dl>
       <label>Android app</label>
       <div class="row">
-        <a class="btn" href="Tuner-v2.3.1-debug.apk" download data-apk-label>⬇ Download APK</a>
+        <a class="btn" href="Tuner-v2.3.2-debug.apk" download data-apk-label>⬇ Download APK</a>
       </div>
       <small style="color:var(--muted);font-size:12px">Same Tuner, installed — no browser needed. Allow "install from unknown sources" if asked.</small>
     </div>
@@ -985,7 +985,7 @@ try{
   }
 }catch(e){}
 
-var APP_VERSION="2.3.1";
+var APP_VERSION="2.3.2";
 var DEFAULT_URL="https://iptv-org.github.io/iptv/countries/in.m3u";
 var FALLBACK_COUNTRIES=[["us","USA","🇺🇸"],["uk","UK","🇬🇧"],["ca","Canada","🇨🇦"],["au","Australia","🇦🇺"],["pk","Pakistan","🇵🇰"],["bd","Bangladesh","🇧🇩"],["ae","UAE","🇦🇪"],["sa","Saudi","🇸🇦"],["de","Germany","🇩🇪"],["fr","France","🇫🇷"],["it","Italy","🇮🇹"],["es","Spain","🇪🇸"],["br","Brazil","🇧🇷"],["mx","Mexico","🇲🇽"],["jp","Japan","🇯🇵"],["kr","Korea","🇰🇷"],["cn","China","🇨🇳"],["ru","Russia","🇷🇺"],["za","South Africa","🇿🇦"],["np","Nepal","🇳🇵"]];
 var FALLBACK_LANGS=[["hin","Hindi"],["eng","English"],["tam","Tamil"],["tel","Telugu"],["mal","Malayalam"],["kan","Kannada"],["ben","Bengali"],["mar","Marathi"],["pan","Punjabi"],["guj","Gujarati"],["ori","Odia"],["urd","Urdu"],["asm","Assamese"],["spa","Spanish"],["fra","French"],["deu","German"],["ita","Italian"],["por","Portuguese"],["rus","Russian"],["ara","Arabic"],["tur","Turkish"],["fas","Persian"],["jpn","Japanese"],["kor","Korean"],["zho","Chinese"],["ind","Indonesian"],["msa","Malay"],["tha","Thai"],["vie","Vietnamese"],["nld","Dutch"],["pol","Polish"],["ukr","Ukrainian"],["heb","Hebrew"]];
@@ -1444,6 +1444,11 @@ function scanResult(tok,ch,ok){
 }
 function scanNext(tok){
   if(tok!==scanState.token||scanState.stop)return;
+  if(currentUrl&&view==='watch'&&!video.paused&&!video.ended){
+    clearTimeout(scanState.deferTimer);
+    scanState.deferTimer=setTimeout(function(){scanNext(tok);},2500);
+    return;
+  }
   while(!scanState.stop&&scanState.active<SCAN_CONC&&scanState.queue.length){
     (function(ch){
       scanState.active++;
@@ -1825,7 +1830,8 @@ function hlsConfig(viaProxy){
     liveSyncOnStallIncrease:1,
     maxBufferLength:30,
     maxMaxBufferLength:120,
-    backBufferLength:60,
+    backBufferLength:30,
+    maxBufferHole:1.0,
     maxBufferSize:60000000,
     startLevel:-1,
     testBandwidth:true,
@@ -2011,12 +2017,12 @@ function startWatchdog(attempt){
     if(t-lastProgressTs>6000){
       stallStage++;
       if(stallStage===1){
-        try{
-          if(hls&&hls.liveSyncPosition!=null&&Math.abs(hls.liveSyncPosition-video.currentTime)>2)video.currentTime=hls.liveSyncPosition;
-          else if(hls)hls.startLoad();
-        }catch(e){}
+        try{if(hls)hls.startLoad();}catch(e){}
       }else if(stallStage===2){
-        try{if(hls)hls.recoverMediaError();}catch(e){}
+        try{
+          if(hls&&hls.liveSyncPosition!=null&&Math.abs(hls.liveSyncPosition-video.currentTime)>8)video.currentTime=hls.liveSyncPosition;
+          else if(hls)hls.recoverMediaError();
+        }catch(e){}
       }else{
         restartCurrent('Stream stalled — restarting…');
         return;
